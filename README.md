@@ -42,9 +42,7 @@ New website enquiry from {{1}} ({{2}}): {{3}}
 
 ## Portfolio videos
 
-The large portfolio videos are excluded from Git in `.gitignore`, so they are not included in Vercel deployments. Keep the hero loop in `public/videos`; the Ameera & Joy portfolio film is embedded from YouTube, while the other five portfolio videos can be uploaded to a public Vercel Blob store. Use web-optimized MP4 previews rather than multi-gigabyte camera originals.
-
-Set `NEXT_PUBLIC_FILM_VIDEO_BASE_URL` in the Vercel project to the Blob URL prefix ending in `/videos`, for example `https://your-store.public.blob.vercel-storage.com/videos`. Upload the five remaining files under that `videos/` prefix using the filenames in `data/siteData.js`, then redeploy. Without this variable, the site uses local `/videos/...` paths for development.
+The hero and portfolio videos are served directly from Cloudinary. Their public URLs are configured in `data/siteData.js`, so no local video files or deployment environment variable are required.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
