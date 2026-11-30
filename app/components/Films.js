@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
 import { films } from "@/data/siteData";
 import { usePlayer } from "./Player";
@@ -9,22 +8,54 @@ const bgOf = (f) => `radial-gradient(120% 120% at 20% 10%,${f.from},${f.to} 70%)
 export default function Films() {
   const [filter, setFilter] = useState("all");
   const { open } = usePlayer();
+  const playFilm = (film) => open({
+    title: film.title,
+    video: film.video,
+    youtubeId: film.youtubeId,
+    poster: film.poster || film.image,
+    image: film.image,
+    bg: film.image ? undefined : bgOf(film),
+    note: "4K wedding film preview",
+  });
 
   return (
-    <section className="light">
+    <section className="light films-section" id="films">
       <div className="wrap">
-        <div id="films" className="head rv">
-          <div><div className="eyebrow">Selected work</div><h2>Recent edits</h2></div>
+        <div className="head rv">
+          <div>
+            <h2>Recent edits</h2>
+          </div>
           <div className="filters">
             {["all", "uk", "us"].map((f) => (
-              <button key={f} className={filter === f ? "on" : ""} onClick={() => setFilter(f)}>{f === "all" ? "All" : f.toUpperCase()}</button>
+              <button
+                key={f}
+                type="button"
+                className={filter === f ? "on" : ""}
+                aria-pressed={filter === f}
+                onClick={() => setFilter(f)}
+              >
+                {f === "all" ? "All films" : f.toUpperCase()}
+              </button>
             ))}
           </div>
         </div>
-        <div className="grid">
+        <div className={`grid ${filter === "all" ? "grid-all" : "grid-filtered"}`}>
           {films.map((f, i) => (
-            <article key={f.id} className="card rv" style={{ "--d": `${i * 70}ms`, display: filter === "all" || filter === f.region ? undefined : "none" }}
-              onClick={() => open({ title: f.title, video: f.video, youtubeId: f.youtubeId, poster: f.poster || f.image, image: f.image, bg: f.image ? undefined : bgOf(f), note: "4K wedding film preview" })}>
+            <article
+              key={f.id}
+              className={`card rv${i === 0 ? " card-featured" : ""}`}
+              style={{ "--d": `${i * 70}ms`, display: filter === "all" || filter === f.region ? undefined : "none" }}
+              role="button"
+              tabIndex={filter === "all" || filter === f.region ? 0 : -1}
+              aria-label={`Play ${f.title}`}
+              onClick={() => playFilm(f)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  playFilm(f);
+                }
+              }}
+            >
               <div className="thumb" style={f.image || f.poster ? undefined : { background: bgOf(f) }}>
                 {f.image ? <img src={f.image} alt="" /> : f.poster ? <img src={f.poster} alt="" /> : (
                   <div className="ap">
@@ -32,12 +63,12 @@ export default function Films() {
                     <span>Film still</span>
                   </div>
                 )}
-                {f.region && <span className="badge">{f.region.toUpperCase()}</span>}
-                <span className="watch">Watch film</span>
+                <span className="watch" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5-7-4.5Z" /></svg>
+                </span>
                 <i className="shade" />
               </div>
               <h3>{f.title}</h3>
-              {f.place && <p>{f.place}</p>}
             </article>
           ))}
         </div>

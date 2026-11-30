@@ -1,11 +1,8 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { useState } from "react";
 import { siteConfig, heroWords, stats } from "@/data/siteData";
 
 export default function Hero() {
-  const [who, setWho] = useState("couple");
-
   const layer = () => (
     <div className="layer">
       <img src={siteConfig.heroPoster} alt="" role="presentation" />
@@ -20,13 +17,8 @@ export default function Hero() {
       </div>
       <div className="hshade" />
       <div className="wrap hin">
-        <div className="eyebrow rv" style={{ "--d": "1.3s" }}>Cinematic wedding post-production · UK &amp; US</div>
-        <div className="toggle rv" style={{ "--d": "1.4s" }}>
-          <span>I’m a</span>
-          <button className={who === "couple" ? "on" : ""} onClick={() => setWho("couple")}>Couple</button>
-          <button className={who === "studio" ? "on" : ""} onClick={() => setWho("studio")}>Studio or videographer</button>
-        </div>
-        <div className="mobile-hero-kicker">Wedding films</div>
+        <div className="eyebrow rv" style={{ "--d": "60ms" }}>Cinematic wedding film editing · UK &amp; US</div>
+        <div className="mobile-hero-kicker">Wedding film editing</div>
         <h1>
           <span className="hero-title-desktop">
             {heroWords.map((w, i) => (
@@ -36,23 +28,23 @@ export default function Hero() {
             ))}
           </span>
           <span className="hero-title-mobile">
-            <span>Your day,</span>
-            <span>beautifully told.</span>
+            <span>Your wedding,</span>
+            <span><i>held forever.</i></span>
           </span>
         </h1>
-        <div className="row rv" style={{ "--d": "1.9s" }}>
-          <p className="lead">Your videographer shot the day. We turn the raw footage into a story-first film built around your vows, the laughs and the in-between moments. Serving couples across the UK and US.</p>
+        <div className="row rv" style={{ "--d": "220ms" }}>
+          <p className="lead">Every look, laugh and vow — shaped into a wedding film you’ll return to for years.</p>
           <div className="acts">
             <a className="btn fill" href="#films">
-              Watch my work
+              View films
               <svg className="hero-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M8 2.5v11m-4.5-4.5L8 13.5l4.5-4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
-            <a className="btn" href="#enquire">Start an enquiry</a>
+            <a className="btn" href="#enquire">Enquire</a>
           </div>
         </div>
-        <div className="stats rv" style={{ "--d": "2.1s" }}>
+        <div className="stats rv" style={{ "--d": "320ms" }}>
           {stats.map((s) => <div className="stat" key={s.label}><b>{s.number}</b><span>{s.label}</span></div>)}
         </div>
       </div>

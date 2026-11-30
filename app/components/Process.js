@@ -21,8 +21,8 @@ export default function Process() {
   return (
     <section id="process" className="light">
       <div className="wrap">
-        <div className="eyebrow rv">How it works</div>
-        <h2 className="rv" style={{ "--d": "80ms" }}>A simple, clear process</h2>
+        <div className="eyebrow rv">The process</div>
+        <h2 className="rv" style={{ "--d": "80ms" }}>From footage to film.</h2>
         <div className="steps" ref={box}>
           {steps.map((s, i) => (
             <div className="step rv" key={s.title} style={{ "--d": `${i * 90}ms` }}>

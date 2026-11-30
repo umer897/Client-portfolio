@@ -23,6 +23,7 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 The enquiry form sends submissions to the email address and phone number configured in `data/siteData.js`. Email uses Gmail SMTP, and WhatsApp notifications use the Meta WhatsApp Cloud API. Create `.env.local` with:
 
 ```env
+GMAIL_USER=zaryabmarlik.work@gmail.com
 GMAIL_APP_PASSWORD=your-google-app-password
 WHATSAPP_ACCESS_TOKEN=your-meta-access-token
 WHATSAPP_PHONE_NUMBER_ID=your-business-sender-phone-number-id

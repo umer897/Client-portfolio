@@ -98,9 +98,9 @@ export async function POST(request) {
   const whatsAppTemplateLanguage =
     process.env.WHATSAPP_TEMPLATE_LANGUAGE?.trim() || "en_GB";
 
-  if (!gmailAppPassword || !whatsAppAccessToken || !whatsAppPhoneNumberId) {
+  if (!gmailAppPassword) {
     return Response.json(
-      { error: "Enquiry delivery is not configured yet. Add the Gmail and WhatsApp Cloud API credentials to the server environment." },
+      { error: "Email delivery is not configured yet. Add the Gmail app password to the server environment." },
       { status: 503 }
     );
   }
@@ -110,7 +110,7 @@ export async function POST(request) {
     auth: { user: gmailUser, pass: gmailAppPassword },
   });
 
-  const deliveries = await Promise.allSettled([
+  const deliveryPromises = [
     transporter.sendMail({
       from: { name: siteConfig.name, address: gmailUser },
       to: siteConfig.email,
@@ -118,17 +118,23 @@ export async function POST(request) {
       subject: "New enquiry from Lumière Vows",
       text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
     }),
-    sendWhatsAppNotification({
-      accessToken: whatsAppAccessToken,
-      phoneNumberId: whatsAppPhoneNumberId,
-      recipient: siteConfig.phone.replace(/\D/g, ""),
-      templateName: whatsAppTemplateName,
-      templateLanguage: whatsAppTemplateLanguage,
-      name,
-      email,
-      message,
-    }),
-  ]);
+  ];
+
+  if (whatsAppAccessToken && whatsAppPhoneNumberId) {
+    deliveryPromises.push(
+      sendWhatsAppNotification({
+        accessToken: whatsAppAccessToken,
+        phoneNumberId: whatsAppPhoneNumberId,
+        recipient: siteConfig.phone.replace(/\D/g, ""),
+        templateName: whatsAppTemplateName,
+        templateLanguage: whatsAppTemplateLanguage,
+        name,
+        email,
+        message,
+      })
+    );
+  }
+  const deliveries = await Promise.allSettled(deliveryPromises);
   const failedDeliveries = deliveries.flatMap((delivery, index) =>
     delivery.status === "rejected"
       ? [{ channel: index === 0 ? "email" : "WhatsApp", error: delivery.reason }]

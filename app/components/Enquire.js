@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { siteConfig, whatsAppTemplateBodyLimit } from "@/data/siteData";
+import { whatsAppTemplateBodyLimit } from "@/data/siteData";
 
 export default function Enquire({ children }) {
   const [sent, setSent] = useState(false);
@@ -50,18 +50,18 @@ export default function Enquire({ children }) {
         <div className="book rv" id="enquire">
           <div>
             <div className="eyebrow">Now booking</div>
-            <h2>Let’s edit your footage.</h2>
-            <p>Tell me about the wedding and the footage you have, and I’ll come back with availability and a clear quote. Prefer email? Write to {siteConfig.email}.</p>
+            <h2>Let’s make your film.</h2>
+            <p>Share your plans. I’ll reply within 24 hours with availability and a clear quote.</p>
           </div>
           {sent ? (
             <div className="ok"><b>✓</b><h3>Thank you.</h3><p>I’ll reply within 24 hours with availability and a clear quote.</p></div>
           ) : (
             <form className="rv" style={{ "--d": "120ms" }} onSubmit={submit} aria-busy={sending}>
-              <label htmlFor="n">Your name or studio</label>
+              <label htmlFor="n">Your name</label>
               <input id="n" name="name" required value={data.name} onChange={on} />
               <label htmlFor="e">Email</label>
               <input id="e" name="email" type="email" required value={data.email} onChange={on} />
-              <label htmlFor="m">Tell me about the wedding, the footage and the style you love (up to {maxMessageLength} characters)</label>
+              <label htmlFor="m">Wedding details &amp; style (up to {maxMessageLength} characters)</label>
               <textarea id="m" name="message" required maxLength={maxMessageLength} value={data.message} onChange={on} />
               {error && <p className="form-error" role="alert">{error}</p>}
               <button className="btn fill" type="submit" disabled={sending}>
@@ -70,7 +70,6 @@ export default function Enquire({ children }) {
             </form>
           )}
         </div>
-        <div className="wm" aria-hidden="true">Lumière Vows</div>
       </div>
       {children}
     </section>
