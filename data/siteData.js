@@ -6,7 +6,6 @@ export const siteConfig = {
   email: "zaryabmarlik.work@gmail.com",
   phone: "+44 7441 941693",
   heroVideo: "/videos/hero-video.mp4",
-  heroPoster: "/images/hero-poster.jpg",
 };
 
 export const whatsAppTemplateBodyLimit = 1024;

@@ -1,12 +1,10 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 import { siteConfig, heroWords, stats } from "@/data/siteData";
 
 export default function Hero() {
   const layer = () => (
     <div className="layer">
-      <img src={siteConfig.heroPoster} alt="" role="presentation" />
-      <video className="vid" src={siteConfig.heroVideo} poster={siteConfig.heroPoster} autoPlay muted loop playsInline preload="auto" />
+      <video className="vid" src={siteConfig.heroVideo} autoPlay muted loop playsInline preload="auto" />
     </div>
   );
 
