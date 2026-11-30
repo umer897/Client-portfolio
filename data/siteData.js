@@ -5,7 +5,7 @@ export const siteConfig = {
   name: "Lumière Vows",
   email: "zaryabmarlik.work@gmail.com",
   phone: "+44 7441 941693",
-  heroVideo: "https://res.cloudinary.com/nga7x2dj/video/upload/v1795944943/Malaq_Firas_Homepage.mp4",
+  heroVideo: "/videos/hero-video.mp4",
   heroPoster: "/images/hero-poster.jpg",
 };
 

@@ -43,7 +43,7 @@ New website enquiry from {{1}} ({{2}}): {{3}}
 
 ## Portfolio videos
 
-The hero and portfolio videos are served directly from Cloudinary. Their public URLs are configured in `data/siteData.js`, so no local video files or deployment environment variable are required.
+The homepage hero video is served locally from `public/videos/hero-video.mp4`. Portfolio videos remain hosted on Cloudinary, with their URLs configured in `data/siteData.js`.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
