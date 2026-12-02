@@ -40,11 +40,11 @@ export const films = [
 
 /* ── Services ── */
 export const services = [
-  { title: "Highlight edit", text: "A 3–5 minute cinematic film of your finest moments.", price: "From £350" },
-  { title: "Feature film", text: "A 15–40 minute story shaped around your vows and speeches.", price: "From £450" },
-  { title: "Footage preparation", text: "Usable clips organised, refined and colour-matched.", price: "From £180" },
-  { title: "Social teasers", text: "Vertical films for Instagram, TikTok and WhatsApp.", price: "From £75" },
-  { title: "Multi-cam edit", text: "Multiple angles, synchronised, colour-matched and professionally mixed.", price: "From £200" },
+  { title: "Highlight edit", text: "A 3–5 minute cinematic film of your finest moments.", price: "£225 / $275" },
+  { title: "Feature film", text: "A 15–40 minute story shaped around your vows and speeches.", price: "£250 / $300" },
+  { title: "Footage organisation", text: "Usable clips organised, refined and colour-matched.", price: "£100 / $125" },
+  { title: "Social teasers", text: "Vertical films for Instagram, TikTok and WhatsApp.", price: "£50 / $65" },
+  { title: "Multi-camera editing", text: "Multiple angles, synchronised, colour-matched and professionally mixed.", price: "£150 / $175" },
 ];
 
 /* ── Process steps ── */
