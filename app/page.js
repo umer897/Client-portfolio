@@ -15,15 +15,17 @@ export default function Home() {
     <PlayerProvider>
       <Effects />
       <Navbar />
-      <Hero />
-      <Marquees />
-      <Films />
-      <Services />
-      <Process />
-      <Testimonials />
-      <Enquire>
-        <Footer />
-      </Enquire>
+      <main className="page-shell">
+        <Hero />
+        <Marquees />
+        <Films />
+        <Services />
+        <Process />
+        <Testimonials />
+        <Enquire>
+          <Footer />
+        </Enquire>
+      </main>
     </PlayerProvider>
   );
 }

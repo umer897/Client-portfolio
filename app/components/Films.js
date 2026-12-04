@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { films } from "@/data/siteData";
 import { usePlayer } from "./Player";
 
@@ -8,6 +8,11 @@ const bgOf = (f) => `radial-gradient(120% 120% at 20% 10%,${f.from},${f.to} 70%)
 export default function Films() {
   const [filter, setFilter] = useState("all");
   const { open } = usePlayer();
+
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("lv:films-filter"));
+  }, [filter]);
+
   const playFilm = (film) => open({
     title: film.title,
     video: film.video,

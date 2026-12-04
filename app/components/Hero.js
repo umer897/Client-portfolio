@@ -1,5 +1,6 @@
 "use client";
 import { siteConfig, heroWords, stats } from "@/data/siteData";
+import Antigravity from "./Antigravity";
 
 export default function Hero() {
   const layer = () => (
@@ -12,6 +13,16 @@ export default function Hero() {
     <header className="hero" id="top">
       <div className="cmp" id="cmp">
         {layer()}
+      </div>
+      <div style={{ position: "absolute", inset: 0, zIndex: 1, opacity: 0.6, pointerEvents: "none" }}>
+        <Antigravity
+          colors={["#ffd24a", "#f8f0e5", "#a5602a"]}
+          count={300}
+          magnetRadius={9}
+          ringRadius={7}
+          particleSize={0.6}
+          autoAnimate={true}
+        />
       </div>
       <div className="hshade" />
       <div className="wrap hin">
