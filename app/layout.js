@@ -22,10 +22,6 @@ export const metadata = {
   title: "Lumière Vows | Cinematic Wedding Post-Production",
   description:
     "Your videographer shot the day. We turn the raw footage into a story-first film built around your vows, the laughs and the in-between moments.",
-  icons: {
-    icon: "/icon.jpg",
-    apple: "/icon.jpg",
-  },
 };
 
 export const viewport = {
