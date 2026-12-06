@@ -4007,7 +4007,6 @@ nav .nav-book {
   .site-footer .footer-signoff-copy p,
   .site-footer .footer-brand p,
   .site-footer .footer-links,
-  .site-footer .footer-contact>a[href^="tel:"],
   .site-footer .footer-credit {
     display: none;
   }

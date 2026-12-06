@@ -3,7 +3,7 @@
 
 export const siteConfig = {
   name: "Lumière Vows",
-  email: "zaryabmarlik.work@gmail.com",
+  email: "zaryabmalik.work@gmail.com",
   phone: "+44 7441 941693",
   heroVideo: "/videos/hero-video.mp4",
 };
